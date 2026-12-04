@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TAO Chart Linker</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <header>
+      <h1>TAO Chart Linker</h1>
+      <p>Click a subnet UID to open the chart tab, or an ss58 address in Transfers / Mempool / Block to open the Backprop profile.</p>
+    </header>
+
+    <label class="toggle">
+      <input type="checkbox" id="enabled" checked />
+      <span>Enabled</span>
+    </label>
+
+    <label>
+      <span>From (source site)</span>
+      <input
+        type="text"
+        id="fromUrl"
+        placeholder="2.25.157.248:3000"
+        spellcheck="false"
+      />
+      <small>Host where clicks are captured. Example: <code>2.25.157.248:3000</code> or <code>localhost:3000</code>.</small>
+    </label>
+
+    <label>
+      <span>To (target URL template)</span>
+      <input
+        type="text"
+        id="toUrlTemplate"
+        placeholder="https://taoflows.app/subnets/{n}"
+        spellcheck="false"
+      />
+      <small>Use <code>{n}</code> for the clicked subnet number.</small>
+    </label>
+
+    <div class="presets">
+      <span>Presets</span>
+      <button type="button" data-template="https://taoflows.app/subnets/{n}">
+        taoflows
+      </button>
+      <button type="button" data-template="https://backprop.finance/dtao/terminal?buy={n}-actual&sell=tao">
+        Backprop
+      </button>
+      <button type="button" data-template="https://taostats.io/subnets/{n}/chart">
+        taostats
+      </button>
+    </div>
+
+    <p class="hint">
+      1) Open the dashboard at <code>http://2.25.157.248:3000/</code>.<br />
+      2) Set <strong>From</strong> to <code>2.25.157.248:3000</code> (must match the address bar).<br />
+      3) <strong>Refresh the dashboard tab</strong> after installing or updating.<br />
+      4) Click <strong>Uid</strong> in My / Watch / Mempool / Block / summaries → opens taoflows.<br />
+      5) Click an <strong>ss58</strong> in Transfers / Mempool / Block → opens <code>backprop.finance/profile/{address}</code>.<br />
+      6) Trade panel clicks are ignored; set-trade-uid still works. Ctrl+click address still opens taostats.
+    </p>
+
+    <p id="status" role="status"></p>
+
+    <script src="popup.js"></script>
+  </body>
+</html>

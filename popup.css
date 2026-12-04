@@ -1,0 +1,116 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  width: 360px;
+  margin: 0;
+  padding: 16px;
+  font-family: system-ui, -apple-system, Segoe UI, sans-serif;
+  color: #101828;
+  background: #fff;
+}
+
+header h1 {
+  margin: 0 0 4px;
+  font-size: 16px;
+}
+
+header p {
+  margin: 0 0 14px;
+  font-size: 12px;
+  color: #667085;
+  line-height: 1.4;
+}
+
+label {
+  display: block;
+  margin-bottom: 12px;
+}
+
+label > span {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+input[type="text"] {
+  width: 100%;
+  padding: 8px 10px;
+  border: 1px solid #d0d5dd;
+  border-radius: 8px;
+  font-size: 12px;
+}
+
+input[type="text"]:focus {
+  outline: 2px solid #84caff;
+  border-color: #2e90fa;
+}
+
+small {
+  display: block;
+  margin-top: 4px;
+  font-size: 11px;
+  color: #667085;
+}
+
+code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  background: #f2f4f7;
+  padding: 1px 4px;
+  border-radius: 4px;
+}
+
+.toggle {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 14px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.presets {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.presets > span {
+  font-size: 11px;
+  color: #667085;
+}
+
+.presets button {
+  border: 1px solid #d0d5dd;
+  background: #f9fafb;
+  border-radius: 999px;
+  padding: 4px 10px;
+  font-size: 11px;
+  cursor: pointer;
+}
+
+.presets button:hover {
+  background: #eef4ff;
+  border-color: #84caff;
+}
+
+#status {
+  min-height: 16px;
+  margin: 8px 0 0;
+  font-size: 11px;
+  color: #027a48;
+}
+
+.hint {
+  margin: 0;
+  padding: 10px;
+  border-radius: 8px;
+  background: #f9fafb;
+  font-size: 11px;
+  line-height: 1.5;
+  color: #475467;
+}

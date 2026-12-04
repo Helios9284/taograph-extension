@@ -1,0 +1,32 @@
+{
+  "manifest_version": 3,
+  "name": "TAO Chart Linker",
+  "version": "1.5.0",
+  "description": "Click a dashboard UID to open a subnet chart, or an ss58 address in Transfers / Mempool / Block to open the Backprop profile.",
+  "permissions": ["storage", "tabs"],
+  "host_permissions": [
+    "http://*/*",
+    "https://*/*",
+    "http://localhost/*",
+    "http://127.0.0.1/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "http://*/*",
+        "https://*/*",
+        "http://localhost/*",
+        "http://127.0.0.1/*"
+      ],
+      "js": ["shared.js", "content-script.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "TAO Chart Linker"
+  }
+}
